@@ -1,0 +1,233 @@
+{
+    "method": "Deterministic rule-based stub; not a language model",
+    "original_ticket_count": 600,
+    "eligible_ticket_count": 503,
+    "excluded_account_count": 97,
+    "evaluation_sample_size": 100,
+    "random_state": 42,
+    "label_mapping": {
+        "wrong_item": "food_quality",
+        "payment_failure": "payment",
+        "refund": "refund",
+        "delivery_delay": "delivery_issue",
+        "food_quality": "food_quality"
+    },
+    "zero_shot": {
+        "prompt": "Zero-shot",
+        "total_tickets": 100,
+        "valid_predictions": 100,
+        "invalid_count": 0,
+        "accuracy": 1.0,
+        "invalid_rate": 0.0,
+        "classification_report": {
+            "order_status": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1-score": 0.0,
+                "support": 0.0
+            },
+            "cancellation": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1-score": 0.0,
+                "support": 0.0
+            },
+            "refund": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 23.0
+            },
+            "payment": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 17.0
+            },
+            "delivery_issue": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 16.0
+            },
+            "food_quality": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 44.0
+            },
+            "accuracy": 1.0,
+            "macro avg": {
+                "precision": 0.6666666666666666,
+                "recall": 0.6666666666666666,
+                "f1-score": 0.6666666666666666,
+                "support": 100.0
+            },
+            "weighted avg": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 100.0
+            }
+        },
+        "confusion_matrix": [
+            [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            [
+                0,
+                0,
+                23,
+                0,
+                0,
+                0
+            ],
+            [
+                0,
+                0,
+                0,
+                17,
+                0,
+                0
+            ],
+            [
+                0,
+                0,
+                0,
+                0,
+                16,
+                0
+            ],
+            [
+                0,
+                0,
+                0,
+                0,
+                0,
+                44
+            ]
+        ]
+    },
+    "few_shot": {
+        "prompt": "Few-shot",
+        "total_tickets": 100,
+        "valid_predictions": 100,
+        "invalid_count": 0,
+        "accuracy": 1.0,
+        "invalid_rate": 0.0,
+        "classification_report": {
+            "order_status": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1-score": 0.0,
+                "support": 0.0
+            },
+            "cancellation": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1-score": 0.0,
+                "support": 0.0
+            },
+            "refund": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 23.0
+            },
+            "payment": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 17.0
+            },
+            "delivery_issue": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 16.0
+            },
+            "food_quality": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 44.0
+            },
+            "accuracy": 1.0,
+            "macro avg": {
+                "precision": 0.6666666666666666,
+                "recall": 0.6666666666666666,
+                "f1-score": 0.6666666666666666,
+                "support": 100.0
+            },
+            "weighted avg": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 100.0
+            }
+        },
+        "confusion_matrix": [
+            [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            [
+                0,
+                0,
+                23,
+                0,
+                0,
+                0
+            ],
+            [
+                0,
+                0,
+                0,
+                17,
+                0,
+                0
+            ],
+            [
+                0,
+                0,
+                0,
+                0,
+                16,
+                0
+            ],
+            [
+                0,
+                0,
+                0,
+                0,
+                0,
+                44
+            ]
+        ]
+    }
+}

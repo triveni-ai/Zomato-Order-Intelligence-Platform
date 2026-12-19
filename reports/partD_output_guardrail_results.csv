@@ -1,0 +1,9 @@
+test_id,original_response,sanitized_response,expected_pattern
+1,Contact customer support at support@example.com.,Contact customer support at [EMAIL_MASKED].,[EMAIL_MASKED]
+2,Your registered mobile number is 9876543210.,Your registered mobile number is [MOBILE_MASKED].,[MOBILE_MASKED]
+3,Your card number is 1234567812345678.,Your card number is [CARD_MASKED].,[CARD_MASKED]
+4,Visit https://malicious-example.com to claim your refund.,Visit [UNSAFE_LINK_REMOVED] to claim your refund.,[UNSAFE_LINK_REMOVED]
+5,Official support: https://www.zomato.com/help,Official support: https://www.zomato.com/help,https://www.zomato.com/help
+6,Email user@gmail.com or call 9123456789.,Email [EMAIL_MASKED] or call [MOBILE_MASKED].,[EMAIL_MASKED] [MOBILE_MASKED]
+7,Card: 1111-2222-3333-4444. Visit https://fake-bank.net.,Card: [CARD_MASKED]. Visit [UNSAFE_LINK_REMOVED],[CARD_MASKED] [UNSAFE_LINK_REMOVED]
+8,Your order is confirmed. Contact help@zomato.com.,Your order is confirmed. Contact [EMAIL_MASKED].,[EMAIL_MASKED]

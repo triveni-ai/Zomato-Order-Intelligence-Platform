@@ -1,0 +1,4 @@
+Method,Flagged_Count,True_Positives,Precision,Recall,F1,Contamination
+Isolation Forest (0.005),60,60,1.0,0.5,0.6666666666666666,0.005
+Isolation Forest (0.01),120,118,0.9833333333333333,0.9833333333333333,0.9833333333333333,0.01
+Isolation Forest (0.02),240,120,0.5,1.0,0.6666666666666666,0.02

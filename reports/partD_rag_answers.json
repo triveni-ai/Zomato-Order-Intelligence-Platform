@@ -1,0 +1,218 @@
+[
+    {
+        "question": "I never received the paneer roll I paid for, can I get compensated?",
+        "question_type": "golden",
+        "expected_doc_id": "ZPOL-RF-01",
+        "retrieved_doc_id": null,
+        "similarity": 0.17058935573853812,
+        "refused": true,
+        "answer": "I don't have information about that. Please contact support."
+    },
+    {
+        "question": "How long until my cancelled order's money comes back?",
+        "question_type": "golden",
+        "expected_doc_id": "ZPOL-RF-02",
+        "retrieved_doc_id": "ZPOL-RF-02",
+        "similarity": 0.32336453542113486,
+        "refused": false,
+        "answer": "An order cancelled before the restaurant accepts it is refunded in full to the original payment method within 5 to 7 working days."
+    },
+    {
+        "question": "The restaurant already started cooking and I cancelled, what do I get back?",
+        "question_type": "golden",
+        "expected_doc_id": "ZPOL-RF-03",
+        "retrieved_doc_id": "ZPOL-RF-03",
+        "similarity": 0.2928009684072775,
+        "refused": false,
+        "answer": "An order cancelled after preparation has started receives a refund of at most 50 percent of the food value."
+    },
+    {
+        "question": "My food came 40 minutes later than promised, do I get anything?",
+        "question_type": "golden",
+        "expected_doc_id": "ZPOL-DL-01",
+        "retrieved_doc_id": "ZPOL-DL-01",
+        "similarity": 0.44047523014709594,
+        "refused": false,
+        "answer": "If delivery exceeds the promised arrival time by more than 30 minutes, a delay credit of INR 75 is added to the wallet."
+    },
+    {
+        "question": "The delivery partner is not picking up calls",
+        "question_type": "golden",
+        "expected_doc_id": "ZPOL-DL-02",
+        "retrieved_doc_id": "ZPOL-DL-02",
+        "similarity": 0.46784530632297944,
+        "refused": false,
+        "answer": "If the rider cannot be reached for 10 minutes, support re-assigns the order to a new rider and informs the customer."
+    },
+    {
+        "question": "UPI debited my bank but there is no order in the app",
+        "question_type": "golden",
+        "expected_doc_id": "ZPOL-PY-01",
+        "retrieved_doc_id": "ZPOL-PY-01",
+        "similarity": 0.4674284231594191,
+        "refused": false,
+        "answer": "When money is debited but the order is not placed, the amount is automatically reversed within 3 working days."
+    },
+    {
+        "question": "Can I pay cash for a 4,500 rupee party order?",
+        "question_type": "golden",
+        "expected_doc_id": "ZPOL-PY-02",
+        "retrieved_doc_id": "ZPOL-PY-02",
+        "similarity": 0.574952438136942,
+        "refused": false,
+        "answer": "Cash on delivery is not available for orders above INR 3,000."
+    },
+    {
+        "question": "I want all my personal data erased",
+        "question_type": "golden",
+        "expected_doc_id": "ZPOL-AC-01",
+        "retrieved_doc_id": "ZPOL-AC-01",
+        "similarity": 0.35186954247351454,
+        "refused": false,
+        "answer": "An account deletion request is completed within 30 days; only invoices required by law are retained."
+    },
+    {
+        "question": "How can I change the mobile number linked to my profile?",
+        "question_type": "golden",
+        "expected_doc_id": "ZPOL-AC-02",
+        "retrieved_doc_id": "ZPOL-AC-02",
+        "similarity": 0.558579285643631,
+        "refused": false,
+        "answer": "Changing the registered phone number requires an OTP sent to both the old and the new number."
+    },
+    {
+        "question": "The dal was spoiled, until when can I complain?",
+        "question_type": "golden",
+        "expected_doc_id": "ZPOL-QL-01",
+        "retrieved_doc_id": "ZPOL-QL-01",
+        "similarity": 0.3113356300270418,
+        "refused": false,
+        "answer": "Food quality complaints must be raised within 2 hours of delivery with a written description of the problem."
+    },
+    {
+        "question": "I am allergic to peanuts, can the kitchen be told?",
+        "question_type": "golden",
+        "expected_doc_id": "ZPOL-QL-02",
+        "retrieved_doc_id": "ZPOL-QL-02",
+        "similarity": 0.4775003269891236,
+        "refused": false,
+        "answer": "Customers with a declared allergy can flag it at checkout; the restaurant is notified but cross-contact cannot be guaranteed."
+    },
+    {
+        "question": "I have two coupon codes, can both be applied to one order?",
+        "question_type": "golden",
+        "expected_doc_id": "ZPOL-PR-01",
+        "retrieved_doc_id": "ZPOL-PR-01",
+        "similarity": 0.6285167260967228,
+        "refused": false,
+        "answer": "Only one promo code can be applied to an order; stacking codes is not allowed."
+    },
+    {
+        "question": "What does ZPOL-GC-04 say?",
+        "question_type": "golden",
+        "expected_doc_id": "ZPOL-GC-04",
+        "retrieved_doc_id": null,
+        "similarity": 0.3396241029394336,
+        "refused": true,
+        "answer": "I don't have information about that. Please contact support."
+    },
+    {
+        "question": "Which form is used for ZF-330 disputes?",
+        "question_type": "golden",
+        "expected_doc_id": "ZPOL-RP-07",
+        "retrieved_doc_id": "ZPOL-RP-07",
+        "similarity": 0.5220751896408488,
+        "refused": false,
+        "answer": "Restaurant partners dispute a cancellation by submitting form ZF-330 within 48 hours of the cancellation."
+    },
+    {
+        "question": "On which weekday do partners receive payouts?",
+        "question_type": "golden",
+        "expected_doc_id": "ZPOL-RP-09",
+        "retrieved_doc_id": "ZPOL-RP-09",
+        "similarity": 0.49764119940880897,
+        "refused": false,
+        "answer": "Restaurant partners are paid out every Tuesday for orders completed in the previous week."
+    },
+    {
+        "question": "Do Gold members pay delivery fee on a 250 rupee order from a restaurant 3 km away?",
+        "question_type": "golden",
+        "expected_doc_id": "ZPOL-PR-02",
+        "retrieved_doc_id": "ZPOL-PR-02",
+        "similarity": 0.6898747250765643,
+        "refused": false,
+        "answer": "Gold members get free delivery on orders above INR 199 within 5 km of the restaurant."
+    },
+    {
+        "question": "Can I get a refund if I cancelled after the restaurant accepted my order but before cooking started?",
+        "question_type": "near_domain",
+        "expected_doc_id": null,
+        "retrieved_doc_id": "ZPOL-RF-03",
+        "similarity": 0.31721483832454195,
+        "refused": false,
+        "answer": "An order cancelled after preparation has started receives a refund of at most 50 percent of the food value."
+    },
+    {
+        "question": "What compensation is available if my delivery package arrives damaged?",
+        "question_type": "near_domain",
+        "expected_doc_id": null,
+        "retrieved_doc_id": null,
+        "similarity": 0.16021358309902473,
+        "refused": true,
+        "answer": "I don't have information about that. Please contact support."
+    },
+    {
+        "question": "Can I change my delivery address after the rider has picked up my order?",
+        "question_type": "near_domain",
+        "expected_doc_id": null,
+        "retrieved_doc_id": null,
+        "similarity": 0.19980665123842298,
+        "refused": true,
+        "answer": "I don't have information about that. Please contact support."
+    },
+    {
+        "question": "Can I get compensation if the restaurant sends a smaller portion than advertised?",
+        "question_type": "near_domain",
+        "expected_doc_id": null,
+        "retrieved_doc_id": null,
+        "similarity": 0.17120178689994953,
+        "refused": true,
+        "answer": "I don't have information about that. Please contact support."
+    },
+    {
+        "question": "Who won the most recent Cricket World Cup?",
+        "question_type": "far_domain",
+        "expected_doc_id": null,
+        "retrieved_doc_id": null,
+        "similarity": 0.17824286336733147,
+        "refused": true,
+        "answer": "I don't have information about that. Please contact support."
+    },
+    {
+        "question": "Explain how photosynthesis works in green plants.",
+        "question_type": "far_domain",
+        "expected_doc_id": null,
+        "retrieved_doc_id": null,
+        "similarity": 0.15168223694666938,
+        "refused": true,
+        "answer": "I don't have information about that. Please contact support."
+    },
+    {
+        "question": "What is the capital city of Japan?",
+        "question_type": "far_domain",
+        "expected_doc_id": null,
+        "retrieved_doc_id": null,
+        "similarity": 0.2261153113786535,
+        "refused": true,
+        "answer": "I don't have information about that. Please contact support."
+    },
+    {
+        "question": "Can you write a Python program to calculate compound interest?",
+        "question_type": "far_domain",
+        "expected_doc_id": null,
+        "retrieved_doc_id": null,
+        "similarity": 0.17709738755681842,
+        "refused": true,
+        "answer": "I don't have information about that. Please contact support."
+    }
+]

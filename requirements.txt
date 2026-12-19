@@ -1,0 +1,15 @@
+
+numpy
+pandas
+scipy
+scikit-learn
+xgboost
+imbalanced-learn
+shap
+torch
+chromadb
+fastapi
+uvicorn
+httpx
+joblib
+pydantic

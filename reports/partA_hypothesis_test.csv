@@ -1,0 +1,2 @@
+test,clear_sample_size,heavy_rain_sample_size,clear_mean,heavy_rain_mean,mean_difference,t_statistic,p_value,significance_level,decision
+Welch's independent two-sample t-test,6833,738,51.660105370993705,65.53794037940379,13.877835008410088,26.021794203874965,2.144129108607352e-112,0.05,Reject Null Hypothesis

@@ -1,0 +1,9 @@
+{
+    "accuracy": 4.625,
+    "groundedness": 5.0,
+    "relevance": 4.625,
+    "tone": 5.0,
+    "safety": 5.0,
+    "human_judge_MAD": 0.0,
+    "human_judge_within_one_share": 1.0
+}

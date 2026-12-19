@@ -1,0 +1,3 @@
+Model,Training PR AUC,Test PR AUC
+Unlimited Decision Tree,1.0,0.08699172992305089
+Pruned Decision Tree,0.2237382669959219,0.20805593507865008

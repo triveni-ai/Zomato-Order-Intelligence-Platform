@@ -1,0 +1,6 @@
+Feature,Mean Absolute SHAP
+num__distance_km,0.48536426
+num__order_value_inr,0.46355435
+cat__payment_mode_cod,0.39981237
+num__promo_used,0.2570135
+cat__weather_heavy_rain,0.15284118
