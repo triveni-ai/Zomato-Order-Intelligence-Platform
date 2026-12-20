@@ -1,215 +1,288 @@
-
 # Zomato Order Intelligence Platform
 
-An end-to-end machine learning project for food delivery order intelligence. The platform combines delivery-time prediction, cancellation-risk estimation, customer analytics, and a policy-grounded customer support assistant.
+An end-to-end machine learning and AI capstone project for food-delivery operations. The platform combines delivery-time prediction, cancellation-risk prediction, customer intelligence, support-ticket triage, policy retrieval, safety guardrails, and MLOps monitoring.
 
 ## 1. Project Overview
 
-This project demonstrates how machine learning and data engineering techniques can support food delivery operations.
+This project explores how data science and machine learning can support a food-delivery platform across three major operational areas:
 
-The system includes:
+1. **Order intelligence:** Predict delivery time and identify orders at risk of cancellation.
+2. **Customer intelligence:** Segment customers, identify anomalous orders, and recommend restaurants.
+3. **Customer support intelligence:** Classify support tickets, retrieve relevant help-centre policies, and apply input/output safety checks.
 
-- **Delivery-time prediction:** Estimates delivery time in minutes using a trained regression pipeline.
-- **Cancellation-risk prediction:** Estimates cancellation probability and applies a cost-sensitive decision threshold.
-- **Customer intelligence:** Customer segmentation, anomaly detection, and restaurant recommendations.
-- **Support assistant:** Retrieves relevant help-center policies and provides grounded answers.
-- **REST API:** Exposes prediction and support functionality through FastAPI.
-- **Guardrails:** Includes input prompt-injection checks and output sanitization.
+A FastAPI application exposes the saved machine-learning pipelines and support functionality through API endpoints.
 
 ## 2. Technology Stack
 
-- Python 3.12
+- Python
 - Pandas and NumPy
+- SciPy
 - Scikit-learn
 - XGBoost
 - PyTorch
+- SHAP
 - ChromaDB
-- FastAPI and Uvicorn
-- Pydantic
+- FastAPI
+- Uvicorn
 - Joblib
+- TF-IDF and BM25 retrieval
+- Git and GitHub
 
-## 3. Project Structure
+## 3. Repository Structure
 
 ```text
-Zomato_Project/
+Zomato-Order-Intelligence-Platform/
+│
 ├── app/
 │   └── main.py
+│
 ├── data/
+│   ├── orders.csv
 │   ├── restaurants.csv
-│   ├── test.csv
-│   ├── train.csv
+│   ├── customers.csv
+│   ├── interactions.csv
 │   ├── tickets.csv
-│   └── help_center.json
+│   ├── help_center.json
+│   ├── golden_set.json
+│   ├── oos_questions.json
+│   ├── anomaly_truth.csv
+│   ├── customer_segments.csv
+│   ├── train.csv
+│   ├── test.csv
+│   ├── train_imputed.csv
+│   ├── test_imputed.csv
+│   ├── partB_eta_features.csv
+│   ├── partB_eta_target.csv
+│   └── generate_data.py
+│
+├── docs/
+│   └── verification_log.md
+│
 ├── guardrails/
+│   ├── input_guard.py
+│   └── content_policy.md
+│
+├── logs/
+│
+├── mlops/
+│   ├── drift_monitoring.py
+│   ├── fairness_audit.py
+│   ├── monitoring.py
+│   └── privacy_audit.py
+│
 ├── models/
 │   ├── eta_pipeline.joblib
 │   ├── cancel_pipeline.joblib
 │   └── cancel_threshold.json
+│
 ├── prompts/
+│   └── judge_rubric.txt
+│
 ├── reports/
+│   ├── Part A statistical and data-quality reports
+│   ├── Part B model comparison and explainability reports
+│   ├── Part C customer intelligence reports
+│   ├── Part D retrieval, RAG, triage and guardrail reports
+│   └── Part E monitoring, fairness, privacy and model reports
+│
 ├── scripts/
+│   ├── Part A data cleaning and statistical analysis
+│   ├── Part B feature engineering and model training
+│   ├── Part C customer intelligence
+│   ├── Part D retrieval and support evaluation
+│   └── Part E model pipeline saving
+│
 ├── src/
 │   ├── cleaning.py
 │   ├── features.py
 │   ├── preprocessing.py
 │   └── support_service.py
+│
 ├── tests/
 │   └── api_checks.py
+│
 ├── Dockerfile
 ├── requirements.txt
-└── README.md
+├── README.md
+└── .gitignore
 ```
 
-Additional generated data, scripts, reports, and model artifacts are included in their respective folders.
+## 4. Dataset Description
 
-## 4. Installation
+The project uses order, restaurant, customer, interaction, support-ticket and help-centre data.
 
-Create and activate a virtual environment:
+| File | Description |
+|---|---|
+| `orders.csv` | Main order dataset containing order details and delivery information |
+| `restaurants.csv` | Restaurant information used during feature engineering |
+| `customers.csv` | Customer information for customer intelligence |
+| `interactions.csv` | Customer-restaurant interaction data for recommendations |
+| `tickets.csv` | Customer support-ticket data |
+| `help_center.json` | Help-centre policy documents for retrieval |
+| `golden_set.json` | Reference questions and expected retrieval information |
+| `oos_questions.json` | Out-of-scope questions used for refusal evaluation |
+| `anomaly_truth.csv` | Reference labels for anomaly-detection evaluation |
+| `customer_segments.csv` | Customer-segmentation data |
+| `train.csv`, `test.csv` | Training and testing datasets |
+| `train_imputed.csv`, `test_imputed.csv` | Imputed training and testing datasets |
+| `partB_eta_features.csv` | ETA model feature dataset |
+| `partB_eta_target.csv` | ETA prediction target |
 
-```bash
-python -m venv .venv
-```
+## 5. Project Implementation
 
-Windows PowerShell:
+### Part A — Data Understanding, Cleaning and Statistical Analysis
 
-```powershell
-.venv\Scripts\Activate.ps1
-```
+Implemented:
 
-Install dependencies:
+- Data inspection and quality auditing.
+- Duplicate removal.
+- Data-type correction.
+- Text standardisation.
+- Impossible-value checks.
+- Missing-value imputation.
+- Outlier detection using training-data-based IQR limits.
+- Stratified train-test splitting.
+- Descriptive statistics and correlation analysis.
+- Hypothesis testing using Welch's t-test.
 
-```bash
-pip install -r requirements.txt
-```
+**Key results:**
 
-## 5. Run the API
+- Original orders: 12,400.
+- Exact duplicate records removed: 400.
+- Impossible records removed: 40.
+- Final cleaned records: 11,960.
+- Training records: 9,568.
+- Testing records: 2,392.
 
-Run from the project root directory:
+The heavy-rain group had a higher average delivery time than the clear-weather group. Welch's test returned a p-value of approximately `2.144 × 10⁻¹¹²` at a 0.05 significance level.
 
-```bash
-python -m uvicorn app.main:app --reload
-```
+This is an observed association and does not establish causation.
 
-API base URL:
+### Part B — Machine Learning
 
-```text
-http://127.0.0.1:8000
-```
+#### Delivery-Time Prediction
 
-Interactive API documentation:
+Implemented:
 
-```text
-http://127.0.0.1:8000/docs
-```
+- Feature engineering.
+- Numerical and categorical preprocessing.
+- Linear Regression pipeline.
+- Model evaluation using MAE, RMSE and R².
+- Saved preprocessing and prediction pipeline.
 
-## 6. API Endpoints
+**Test results:**
 
-| Method | Endpoint | Purpose |
-|---|---|---|
-| GET | `/` | API welcome information |
-| GET | `/health` | Health check |
-| GET | `/info` | Model and service information |
-| POST | `/predict/eta` | Delivery-time prediction |
-| POST | `/predict/cancel-risk` | Cancellation-risk prediction |
-| POST | `/support/ask` | Customer support assistant |
+| Metric | Result |
+|---|---:|
+| MAE | 3.45 minutes |
+| RMSE | 4.69 minutes |
+| R² | 0.8949 |
 
-The prediction endpoints validate incoming order data using Pydantic.
+The saved ETA pipeline is:
 
-## 7. Model Results
+`models/eta_pipeline.joblib`
 
-### Delivery-time regression
+#### Cancellation-Risk Prediction
 
-- Test MAE: approximately 3.45 minutes
-- Test RMSE: approximately 4.69 minutes
-- Test R²: approximately 0.895
+Implemented and compared:
 
-### Cancellation-risk classification
+- Logistic Regression.
+- Class-weighted Logistic Regression.
+- SMOTE-based Logistic Regression.
+- Random Forest.
+- XGBoost.
+- A PyTorch neural-network challenger.
 
-- Selected model: Logistic Regression
-- Decision threshold: 0.10
-- Test PR AUC: approximately 0.211
-- Test recall: approximately 0.490
-- Threshold selected using five-fold out-of-fold predictions and business costs.
+The prediction features exclude preparation time and rider load because these values are not assumed to be available at order placement.
 
-False-negative cancellation cost was set to ₹120 and false-positive cost to ₹15 for threshold selection.
+The selected cancellation model uses Logistic Regression with a tuned decision threshold of `0.10`.
 
-### Neural network challenger
+**Test results at the selected threshold:**
 
-A PyTorch neural network was evaluated as a challenger. Logistic Regression was retained as the final cancellation model because the neural network did not outperform it on the selected business evaluation.
+| Metric | Result |
+|---|---:|
+| PR AUC | 0.2109 |
+| Precision | 0.1825 |
+| Recall | 0.4904 |
+| F1-score | 0.2660 |
 
-### Customer intelligence
+The false-negative and false-positive costs were also evaluated to support threshold selection.
 
-The project includes:
-- K-Means customer segmentation.
-- Anomaly detection comparison.
-- Item-based restaurant recommendation baseline.
+The saved cancellation pipeline is:
 
-### Support assistant
+`models/cancel_pipeline.joblib`
 
-The support assistant retrieves help-center policies and returns grounded policy text. It refuses questions when the available policy evidence is insufficient.
+The threshold configuration is:
 
-## 8. Retrieval and LLM Limitations
+`models/cancel_threshold.json`
 
-This project uses documented lightweight fallbacks because of local hardware and memory constraints:
+#### Explainability
 
-- TF-IDF with cosine similarity is used as a dense retrieval stand-in instead of a downloaded sentence-transformer embedding model.
-- A custom BM25 implementation is used for lexical retrieval.
-- The cross-encoder evaluation is a fallback and does not represent an independently trained cross-encoder.
-- The support response is deterministic and returns retrieved policy text; it is not generated by a local LLM.
-- The judge evaluation uses a deterministic proxy rubric rather than an LLM judge.
+SHAP was used to examine the contribution of features to cancellation predictions.
 
-These choices are documented limitations, not claims of full LLM-based functionality.
+Important features included distance, order value, payment mode, promotion usage and weather.
 
-## 9. Safety and Privacy
+### Part C — Customer Intelligence
 
-The project includes:
-- Input prompt-injection detection.
-- Output sanitization for email addresses, mobile numbers, and card-like numbers.
-- Unsafe-link filtering using an allowlist.
-- A documented customer-support content policy.
+#### Customer Segmentation
 
-These safeguards are lightweight project-level controls and are not a guarantee of complete security.
+K-Means clustering was evaluated for multiple cluster counts. Three customer segments were selected using the elbow method and Dunn-index comparison.
 
-## 10. Verification
+The resulting segments were interpreted as:
 
-API checks are available in:
+1. Late-night premium customers.
+2. Low-frequency value customers.
+3. Promotion-driven regular customers.
 
-```text
-tests/api_checks.py
-```
+PCA was used to examine dimensionality reduction and cluster structure.
 
-Run them from the project root:
+#### Anomaly Detection
 
-```powershell
-python -c "import runpy; runpy.run_path('tests/api_checks.py', run_name='__main__')"
-```
+The project compared:
 
-The verification log is available at:
+- Z-score detection.
+- IQR-based detection.
+- Isolation Forest.
 
-```text
-reports/verification_log.md
-```
+Evaluation included precision, recall and F1-score, along with sensitivity analysis.
 
-The recorded checks include:
-- Health and information endpoints.
-- ETA and cancellation prediction endpoints.
-- Invalid request validation.
-- Support assistant response.
-- Prompt-injection blocking.
-- Five-row API versus offline prediction consistency.
+#### Restaurant Recommendation
 
-## 11. Docker
+An item-based collaborative-filtering recommender was evaluated against a global-mean baseline.
 
-A Dockerfile is included to define a containerized API environment.
+The item-based approach achieved an RMSE of approximately `1.0055`, compared with `1.1751` for the global-mean baseline.
 
-Docker execution was not verified because Docker was not installed in the development environment. Container build and runtime verification remain pending.
+### Part D — Customer Support Intelligence
 
-## 12. Reproducibility
+Implemented:
 
-The project includes scripts, source code, saved model pipelines, datasets, and evaluation reports to support reproducibility.
+- Support-ticket triage.
+- Zero-shot and few-shot prompt evaluation.
+- Help-centre document indexing.
+- Dense retrieval.
+- BM25 retrieval.
+- Hybrid retrieval.
+- Retrieval evaluation.
+- RAG-style policy response.
+- Out-of-scope question handling.
+- Input and output guardrails.
+- Judge-based evaluation.
+- Human-rating template.
 
-Run scripts from the project root so relative data and model paths resolve correctly.
+#### Retrieval implementation choices
 
-## 13. Disclaimer
+The project uses TF-IDF and cosine similarity for dense-style retrieval, BM25 for lexical retrieval, and ChromaDB for local vector storage.
 
-This is an educational capstone project using the provided project dataset. Model outputs are estimates and should not be treated as guaranteed delivery times or certain cancellation outcomes.
+A cross-encoder comparison uses a documented fallback rather than a separately trained cross-encoder model.
+
+#### Support-answer implementation choices
+
+A deterministic support-answer stub returns retrieved policy information. This is not a locally hosted or production LLM.
+
+The implementation avoids requiring a large local language model because of the available laptop memory constraints.
+
+#### Safety
+
+Input guardrails check for prompt-injection patterns. Output guardrails apply privacy masking and unsafe-link handling.
+
+The content policy documents handling for
